@@ -1,0 +1,131 @@
+{
+  "config_id": "CFG_E01_v1.0.0",
+  "experiment_id": "E01",
+  "scenarios": [
+    "N0",
+    "N1"
+  ],
+  "protocol_version": "1.1.0",
+  "holdouts_used": [],
+  "seed": "none",
+  "main": {
+    "walk_m_s": 1.0,
+    "threshold_min": 15,
+    "running_time": 1.0,
+    "statistic": "8 個出發時刻的中位數，上下午分開報"
+  },
+  "settings": {
+    "base": {},
+    "walk_0.8": {
+      "walk_m_s": 0.8
+    },
+    "walk_1.2": {
+      "walk_m_s": 1.2
+    },
+    "run_0.9": {
+      "running_time": 0.9
+    },
+    "run_1.1": {
+      "running_time": 1.1
+    },
+    "shift_100_E": {
+      "shift_m": [
+        100,
+        0
+      ]
+    },
+    "shift_100_N": {
+      "shift_m": [
+        0,
+        100
+      ]
+    },
+    "shift_100_W": {
+      "shift_m": [
+        -100,
+        0
+      ]
+    },
+    "shift_100_S": {
+      "shift_m": [
+        0,
+        -100
+      ]
+    },
+    "shift_250_E": {
+      "shift_m": [
+        250,
+        0
+      ]
+    },
+    "shift_250_N": {
+      "shift_m": [
+        0,
+        250
+      ]
+    },
+    "shift_250_W": {
+      "shift_m": [
+        -250,
+        0
+      ]
+    },
+    "shift_250_S": {
+      "shift_m": [
+        0,
+        -250
+      ]
+    }
+  },
+  "settings_note": "一次只改一項；shift 為所有未來車站同方向平移，現有車站不動，故 N0 不受影響",
+  "thresholds_min": [
+    10,
+    15,
+    20,
+    30
+  ],
+  "worst_departure": "另報 8 個出發時刻中最差者的達標人數（8 個樣本的第 90 百分位即最大值），不報分鐘數",
+  "unreachable": "視為未達標並另計人數；不納入缺口深度平均，也不補 0",
+  "denominator": "九區現況人口 921,927，各情境相同",
+  "insufficient_data_zones": "照常計算；每一類缺口另列其人數（DEC004）",
+  "prior_knowledge": "N0–N4 的主設定達標人數與行車時間 ±10% 結果在 P03 檢查時已看過；步速、門檻、站址平移、交叉表與受延後影響人數尚未看過",
+  "robust_settings": [
+    "base",
+    "run_0.9",
+    "run_1.1",
+    "shift_100_E",
+    "shift_100_N",
+    "shift_100_W",
+    "shift_100_S",
+    "shift_250_E",
+    "shift_250_N",
+    "shift_250_W",
+    "shift_250_S"
+  ],
+  "input_versions": [
+    "D001_v0.1.0",
+    "D002_v0.1.1",
+    "D003_v0.2.0",
+    "D003_v0.4.0",
+    "D004_v0.1.0",
+    "D004_v0.2.0",
+    "D006_v0.1.0",
+    "D006_v0.3.0",
+    "D011_v0.1.0",
+    "D011_v0.2.0"
+  ],
+  "models": {
+    "M0_500m": "直線 500 公尺",
+    "M0_equal_time": "直線距離／步速 ≤ 門檻",
+    "M1": "路網步行",
+    "M2": "步行＋公車（中位數）",
+    "M3": "群體步速：未滿 65 歲 1.0、65 歲以上 0.8 m/s；假設值，不是實測"
+  },
+  "comparison": "以達標集合計算 2×2 交叉表與 Jaccard，按人口為主、按統計區為輔。路網繞行效果只看 M0_equal_time 對 M1；M0_500m 對 M1 同時含距離標準差異",
+  "reported_quantities": {
+    "bus_increment": "N1 的 M2−M1 達標人數，全區與各廊帶",
+    "age_difference": "N1 的 65 歲以上減未滿 65 歲達標率，同步速（只反映居住位置），M1 與 M2",
+    "coverage_gain": "N1−N0 達標人數；車站只增不減，方向必然為正，只報大小"
+  },
+  "robustness_rule": "差值類數量在 robust_settings 與上下午全部同號才稱方向穩定；一律報最小與最大值。黃線東側的公車增量依 DEC008 標低可信度，不作主要結論"
+}

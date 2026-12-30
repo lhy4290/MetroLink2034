@@ -1,0 +1,22 @@
+﻿issue_id,task_id,description,severity,status,opened_at,owner,resolution,evidence_path,closed_at
+Q001,P03-T01,試點（岡山–路竹–阿蓮）內 N2、N4 可能等同 N1，H03 可能無效，H04 若對全試點等比例調整則不改變方案排序；軌道狀態大致只有 RK1／到RK6／到RK8 三種，RQ4 證據薄弱，P_ig 會重複計入等價情境。另 RK8 位於湖內區，不在試點三區內，試點中 N1 與 N3 的差異可能主要只剩 RK7。,高,CLOSED,2026-12-29T13:55:00+08:00,Iris,DEC006 核准：擴至三廊帶。,reports/P03_scenario_design_proposal.md,2026-12-29T14:47:58+08:00
+Q002,P03-T01,H02「班距+25%」未寫明捷運或公車班距；主指標只算到抵達軌道站，捷運班距不影響主指標。,高,CLOSED,2026-12-29T13:55:00+08:00,Iris,DEC006 核准：H02 指公車班距。,reports/P03_scenario_design_proposal.md,2026-12-29T14:47:58+08:00
+Q003,P00-T01,研究計畫第5節「固定出生人口」疑為「固定現況人口」之筆誤。,低,CLOSED,2026-12-29T13:55:00+08:00,Iris,DEC007 核准。,,2026-12-29T14:47:58+08:00
+Q004,P05-T01,F_s 為新增覆蓋時，maximin 可能被剩餘缺口最小的情境主導，使 P2 接近 B4。,中,CLOSED,2026-12-29T13:55:00+08:00,Iris,DEC009 核准：主要目標改為最大後悔值最小，maximin 為對照。,docs/evidence/P05_small_test.json,2026-12-29T17:43:14+08:00
+Q005,P00-T01,Smart App Control 封鎖 uv 附帶之未簽章 Python 啟動檔。,低,CLOSED,2026-12-29T13:55:00+08:00,Agent,改用已簽章之 python.org 3.12.10 建立 .venv，uv 僅依 lock 安裝套件；未變更系統安全設定。,reports/P00_initialization.md,2026-12-29T13:55:00+08:00
+Q006,P02-T01,TDX 無高雄市區公車工作日班表（會員金鑰已確認）：Schedule 為空；站間時間端點不支援高雄；DailyTimeTable 只有 2026-08-22（週六）、每班僅起站時刻；試點 80 個路線方向僅 43 個有資料；公路客運無法補足。,高,CLOSED,2026-12-29T13:54:42+08:00,Iris,DEC004、DEC005 均由使用者核准：排除無班表路線，以週六為分析日。,docs/evidence/P02_feasibility.json,2026-12-29T14:42:01+08:00
+Q007,P02-T01,RK 里程表為 2018 規劃版；2026 第二A階段環差使該段北側端點北移 160m（7.84→8.0km，僅見新聞摘要），可能影響 RK6。RK4、RK6 尚無獨立地標驗證。,中,OPEN,2026-12-29T13:54:42+08:00,Agent,取得環差報告後更新；維持 ±100/250m 敏感度。,reports/P02_data_feasibility.md,
+Q008,P02-T01,15 個統計區代表點距主要步行網超過 250m（最大 617m）。,低,OPEN,2026-12-29T13:54:42+08:00,Agent,檢查是否農地／工業區；考慮改用人口加權點。,docs/evidence/P02_feasibility.json,
+Q009,P01-T01,核心三篇中 Anjum 2024、Liu & Chung 2025 已取得；Guthrie 2017 無開放版本且使用者未取得，僅讀摘要。,中,CLOSED,2026-12-29T13:54:42+08:00,Iris,使用者接受 Guthrie 2017 僅讀摘要，報告註明。,reports/P01_literature_policy.md,
+Q010,P08-T01,data/ 不進 Git，新 clone 缺資料檔時 audit 會失敗。,中,CLOSED,2026-12-29T13:54:42+08:00,Agent,scripts/data_archive.py 封存與還原 499 個檔案，已在乾淨 clone 中測試；封存檔在本機 dist/，建議另外備份。,reports/P08_release_report.md,2026-12-30T21:50:49+08:00
+Q011,P01-T01,人口為 2024-12、統計區界線檔名標示 2015；非 2026 年資料。,低,OPEN,2026-12-29T13:54:42+08:00,Agent,代碼完全對應；報告須標明年份。,reports/P02_data_feasibility.md,
+Q012,P01-T01,G1（跨情境可及性）與 S104、S119 高度重疊，不宜作主要貢獻。,高,CLOSED,2026-12-29T14:21:14+08:00,Iris,DEC003 核准：G2 為主要貢獻，G1 作為輸入。,reports/P01_literature_policy.md,
+Q013,P03-T01,transform.latest() 讀最新快照而非凍結版本；擴大 D004 後會悄悄換掉輸入。,高,CLOSED,2026-12-29T14:44:01+08:00,Agent,transform.raw() 只讀 FROZEN 版本並核對 hash；有測試。,src/metrolink/transform.py,2026-12-29T14:47:58+08:00
+Q014,P03-T01,凍結班表（2026-08-22）與規劃器（2027-01-02）不一致：可比對的 157 班中 40 班起站時刻差超過 5 分鐘。,中,OPEN,2026-12-29T16:23:57+08:00,Agent,無法判定何者正確；沿用凍結班表，以敏感度與結論限縮處理。,reports/P03_network_validation.md,
+Q015,P03-T01,OD 驗證：黃線東側在修正兩個程式錯誤後，新樣本中位誤差比值 1.11，仍超過門檻；小港林園 0.71 達標，但只有 4 個起點、8 組，行車時間 ×1.1 時為 1.19。,高,OPEN,2026-12-29T16:23:57+08:00,Iris,DEC008 已核准：限縮結論；P05 檢查預算配置是否受黃線東側偏差影響。,docs/evidence/P03_od_validation_south.by_corridor.json,
+Q016,P05-T01,納入模型的公車（有週六班表者）在 N1 只讓 0.8–2.4% 居民改為 15 分鐘內可達，最差出發時刻近乎 0；無班表路線未計入。接駁方案若班距不夠密，效益可能很小。,中,CLOSED,2026-12-29T16:23:57+08:00,Iris,DEC009 核准：班距選項 5/7.5/10/15/20 分鐘。,docs/evidence/P05_small_test.json,2026-12-29T17:43:14+08:00
+Q017,P05-T01,新接駁的估計效益可能與被排除的無班表路線重疊：試驗方案受益者有 59% 住在這類站牌 500 公尺內。,高,OPEN,2026-12-29T17:22:08+08:00,Agent,P05、P06 逐方案列出：受益者 44–72% 在被排除路線站牌 500 公尺內；仍無班表可判斷是否已有服務，結論據此限縮。,docs/evidence/P05_E03_metrics.csv,
+Q018,P05-T01,候選接駁未現勘（路寬、迴轉、站位、場站），也未檢查載客量；高密度地區的可達人數可能遠超過接駁運能。,高,OPEN,2026-12-29T18:10:21+08:00,Iris,報告列為限制；結果只稱可達性，不稱可行工程方案或搭乘量。,docs/evidence/P05_candidates.csv,
+Q019,P06-T01,P2 對 B4 的優勢取決於路線延後時能否改派車輛；實際營運合約與調度彈性未查證。,中,OPEN,2026-12-30T00:09:02+08:00,Agent,報告同時列出閒置、改接、重新分配三種結果；P07、P08 引用時一併說明。,docs/evidence/P06_E04H_responses.csv,
+Q020,P08-T01,公開前的衝突：DEC008 不發布單一統計區分鐘數，但 docs/evidence/P03_od_*.csv（含 Git 歷史）、E01／E02 的 times_seconds.npz 與 D010 含有這類數字；另有作者 email、原始調查文字檔與授權條款待決定。,高,OPEN,2026-12-30T21:50:49+08:00,Iris,建議公開版用不含歷史的新 repo 並排除這些檔案；待決定。,reports/P08_release_report.md,
+Q021,UI-T01,站點不等於線形，入選接駁沒有可發布的逐區覆蓋結果,低,RESOLVED,2026-12-30T23:15:55+08:00,Agent,改為站位與入選終點比較，保留空間限制,docs/portfolio.md,2026-12-30T23:15:55+08:00

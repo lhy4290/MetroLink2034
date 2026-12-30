@@ -1,0 +1,98 @@
+{
+ "reviewed_by": "",
+ "claims": {
+  "C001": {
+   "zh": "f26df16917dd",
+   "claim": "With full build-out (N1), about 63–68% of residents in the nine districts still cannot reach the nearest operating station within 15 minutes on foot or by bus.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; model estimates for assumed scenarios; DEC004, DEC005, DEC008"
+  },
+  "C002": {
+   "zh": "c813c83749de",
+   "claim": "Under N1, the buses in the model (those with a Saturday timetable) bring an additional 0.8–2.4% of all residents within the threshold, compared with walking alone.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; model estimates for assumed scenarios; DEC004, DEC005, DEC008; the size is sensitive to bus running times; routes without a timetable are not counted, so the real contribution may be higher"
+  },
+  "C003": {
+   "zh": "70e02576a899",
+   "claim": "Using straight-line distance instead of walking along streets wrongly counts as reached 26–29% of the people within the straight-line limit under N1.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; model estimates for assumed scenarios; DEC004, DEC005, DEC008; compared at the same speed and time"
+  },
+  "C004": {
+   "zh": "0dab96aa4b9c",
+   "claim": "For walking only, the direction of the age gap depends on the assumed walking speed: at equal speed the share reached is 3.8–4.2 percentage points higher for people aged 65 and over; if they are assumed to walk at 0.8 m/s it is 6.8–9.0 points lower.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; model estimates for assumed scenarios; DEC004, DEC005, DEC008; walking speeds are assumptions, not measurements"
+  },
+  "C005": {
+   "zh": "f85a2808bdbc",
+   "claim": "Full build-out newly brings about 144,000–188,000 residents of the nine districts within the threshold; this also holds for walking only (180,000).",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; model estimates for assumed scenarios; DEC004, DEC005, DEC008"
+  },
+  "C006": {
+   "zh": "f9a346a9da0b",
+   "claim": "With the same candidates and budget, choosing feeders by benefit (B3, B4) newly reaches at least 2.0 times as many people as ranking by population or by gap (B1, B2) without regard to cost and at a fixed 10-minute headway, in all 11 settings that vary running times by ±10% and shift station locations.",
+   "limits": "Scenario N1; Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; DEC004, DEC005, DEC008; at 0.8 m/s the lowest ratio is 1.89; if the rankings also consider cost and every feeder runs every 10 minutes, the lowest ratio is 1.22 (post-hoc check); if plans are re-selected without Yellow Line east, it is 1.51"
+  },
+  "C007": {
+   "zh": "9c2376bef89e",
+   "claim": "People newly reached per vehicle-hour of new feeder service fall as the budget grows: for B4, from about 968 at the low budget to about 408 at the high budget.",
+   "limits": "Scenario N1; Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; DEC004, DEC005, DEC008; about 61–71% of those who benefit live within 500 m of a stop on an excluded route"
+  },
+  "C008": {
+   "zh": "d74d3ea80b16",
+   "claim": "Giving more weight to people aged 65 and over barely changes the number of people newly reached; if older people are assumed to walk at 0.8 m/s, all plans chosen by benefit (B3, B4, P1) widen the age gap in the share reached.",
+   "limits": "Scenario N1; Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; DEC004, DEC005, DEC008; 0.8 m/s is an assumption"
+  },
+  "C009": {
+   "zh": "655169406e55",
+   "claim": "With the same candidates and budget, the robust plan P2 newly reaches 26–95% more people than the single-scenario optimum B4 when the Yellow Line is not open (N2, H03, H05), and fewer in the other scenarios (up to 33% fewer); the range covers 11 settings that vary running times by ±10% and shift station locations.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; scenarios are assumptions without probabilities; DEC004, DEC005, DEC008; the advantage comes mainly from Yellow Line east, where confidence is low; N2 figures come from E04_20261229T211419"
+  },
+  "C010": {
+   "zh": "fca4cfe99571",
+   "claim": "Under the rule fixed in advance, H4 is supported when the holdout scenarios are taken together (worst gain and largest regret, at all three budgets and in all 11 settings). The advantage depends on Yellow Line east, where confidence is low, and neither plan is better once that area is excluded, so H4 is not a main conclusion. In H01, the only entirely new scenario, P2 reaches fewer people than B4 at all three budgets (5,286–16,778 fewer).",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; scenarios are assumptions without probabilities; DEC004, DEC005, DEC008; H02–H05 resemble the training scenarios, so they are only partly unseen; applying the 11 settings after excluding Yellow Line east was a post-hoc check; the worst holdout gain of the comparison plan P2-M is no lower than that of P2"
+  },
+  "C011": {
+   "zh": "cbc32f200d0d",
+   "claim": "In the main setting, if all vehicles can be reassigned when a line is delayed, B4 is no worse than P2 in eight of the nine comparisons where the Yellow Line is not open (nearly equal at the medium budget in H03 and H05). The advantage of P2 depends on whether vehicles can be reassigned.",
+   "limits": "Saturday, 15 minutes, walking speed 1.0 m/s; accessibility, not ridership; candidate feeders not surveyed on site and capacity not checked; scenarios are assumptions without probabilities; DEC004, DEC005, DEC008; assumes the scenario is known in advance, so this is an optimistic upper bound; N2 figures come from E04_20261229T211419; not checked in the 11 settings"
+  }
+ },
+ "issues": {
+  "Q007": {
+   "zh": "e521506e9eed",
+   "text": "The chainage table for the Gangshan–Luzhu line is the 2018 planning version. A 2026 environmental review of phase 2A moves its northern end 160 m north (7.84 to 8.0 km, seen only in a news summary), which may affect RK6. RK4 and RK6 have not been checked against an independent landmark."
+  },
+  "Q008": {
+   "zh": "03309fb2ff02",
+   "text": "The representative points of 15 statistical zones are more than 250 m from the main walking network (up to 617 m)."
+  },
+  "Q011": {
+   "zh": "f8a4166e4056",
+   "text": "Population data are from December 2024 and the zone boundary file is labelled 2015; neither is from 2026."
+  },
+  "Q014": {
+   "zh": "b34b038ec0d4",
+   "text": "The frozen timetable (2026-08-22) and the journey planner (2027-01-02) disagree: 40 of 157 comparable trips leave their first stop more than 5 minutes apart."
+  },
+  "Q015": {
+   "zh": "e12f5bdbdcc5",
+   "text": "Trip validation: after two program errors were fixed, the median error ratio for Yellow Line east in a new sample is 1.11, still above the limit. Xiaogang–Linyuan passes at 0.71, but with only 4 origins and 8 trips, and reaches 1.19 when running times are multiplied by 1.1."
+  },
+  "Q017": {
+   "zh": "7c1b0df6901e",
+   "text": "The estimated benefit of new feeders may overlap with excluded routes that have no timetable: 59% of those who benefit from the trial plan live within 500 m of a stop on such a route."
+  },
+  "Q018": {
+   "zh": "1e68b0902573",
+   "text": "Candidate feeders have not been surveyed on site (road width, turning space, stops, depots) and capacity has not been checked; in dense areas the people reached may far exceed what the feeders can carry."
+  },
+  "Q019": {
+   "zh": "ab2229fa7d6e",
+   "text": "The advantage of P2 over B4 depends on whether vehicles can be reassigned when a line is delayed; actual operating contracts and scheduling flexibility have not been checked."
+  },
+  "Q020": {
+   "zh": "986a86f776ea",
+   "text": "To settle before publishing: DEC008 rules out travel minutes for single zones, but the validation tables docs/evidence/P03_od_*.csv (also in the Git history), times_seconds.npz of E01 and E02 and the planner answers in D010 contain them. The author's email in the commits, the original research note and the licence also need a decision."
+  }
+ }
+}

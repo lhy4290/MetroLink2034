@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feeder buses for a metro that may open late: Kaohsiung 2034</title>
+<style>
+@page { size: A4; margin: 15mm 17mm 14mm; }
+body { font: 9.8pt/1.38 "Segoe UI", "Microsoft JhengHei", Arial, sans-serif; color: #191919; max-width: 176mm; margin: 0 auto; }
+h1 { font-size: 19pt; line-height: 1.15; margin: 0 0 2mm; }
+h2 { font-size: 12.5pt; margin: 4mm 0 1mm; break-after: avoid; }
+p, ul, table { margin: 0 0 2.4mm; }
+ul { padding-left: 5mm; } li { margin-bottom: 1mm; }
+.by { color: #666; font-size: 9pt; }
+.key { background: #f3f6fb; border-left: 1.2mm solid #257de0; padding: 2.5mm 4mm 1mm; margin: 0 0 3mm; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; break-inside: avoid; }
+th { text-align: left; border-bottom: .4mm solid #191919; } td { border-bottom: .2mm solid #ddd; } th, td { padding: .8mm 2mm .8mm 0; vertical-align: top; }
+.n { text-align: right; white-space: nowrap; }
+figure { margin: 2mm 0 3mm; break-inside: avoid; } img { width: 100%; } figcaption { font-size: 8.4pt; color: #555; }
+.small { font-size: 8.3pt; line-height: 1.35; color: #444; } a { color: #1a5fb4; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Feeder buses for a metro that may open late: Kaohsiung 2034</h1>
+<p class="by">Research brief | Iris Liu (劉姮妤) | December 2026 | Version 1.0.0, not yet published<br>
+Full title: From Rail Expansion to Seamless Connectivity: Accessibility Gap Identification and Robust Feeder Service Planning for Kaohsiung’s 2034 Target Metro Network</p>
+
+<div class="key">
+<p>Kaohsiung plans to grow its metro and light rail from about 66 km in 2024 to 112 km in 2034 [1], but opening dates can slip. This study asks who would still be unable to reach a station in 15 minutes, and which feeder buses are worth running when nobody knows which line will be late.</p>
+<ul>
+<li><b>New lines alone leave most residents out of reach.</b> With every planned line open, about 63–68% of residents in the nine districts studied still cannot reach a station within 15 minutes on foot or by bus.</li>
+<li><b>How feeders are chosen matters.</b> With the same vehicle-hours, choosing by benefit brings at least 2.0 times as many people within 15 minutes as two simple rankings. When the rankings also consider cost and all buses run every 10 minutes, the lead can shrink to 1.22 times.</li>
+<li><b>A plan can be insured against a Yellow Line delay, at a price.</b> The insured plan reaches 26–95% more people when the Yellow Line is not open and up to 33% fewer otherwise. It is not more robust in general.</li>
+</ul>
+</div>
+
+<p>All figures are model estimates for assumed scenarios on a Saturday, at a walking speed of 1.0 m/s. They describe who <i>could</i> reach a station in time. They are not ridership forecasts, delay forecasts or engineering plans.</p>
+
+<h2>How the study works</h2>
+<p><b>Area.</b> Nine districts with 921,927 residents (December 2024), along three corridors that will receive new lines: Gangshan–Luzhu, Yellow Line east and Xiaogang–Linyuan. Population is held constant, so differences come only from transport.</p>
+<p><b>Travel time.</b> For each of 6,136 statistical zones, the model finds the fastest trip to any operating metro or light rail station, on foot or by bus, along real streets and on a published Saturday bus timetable. A zone is “reached” if the median trip over the departures in a two-hour window takes 15 minutes or less.</p>
+<p><b>Feeders.</b> A fixed list of 118 candidate services (558 service and headway options) was compared under three budgets of vehicle-hours. The main plans compared, each with the same budget:</p>
+<table>
+<tr><th style="width:17%">Plan</th><th>How services are chosen</th></tr>
+<tr><td>B1, B2</td><td>Simple rankings by population or by gap, every 10 minutes, ignoring cost</td></tr>
+<tr><td>B3</td><td>Step by step, always adding the service with the most new people per vehicle-hour</td></tr>
+<tr><td>B4</td><td>The combination optimised for the case that every planned line opens (scenario N1)</td></tr>
+<tr><td>P2</td><td>The combination with the smallest worst-case shortfall across four scenarios: full build-out, or one of three line sections late (N1–N4)</td></tr>
+</table>
+<p><b>Fair test.</b> The plans and the decision rule were committed to version control before their effects were computed in five further “holdout” scenarios (H01–H05).</p>
+
+<h2>1. Most of the gap remains after full build-out</h2>
+<p>Full build-out brings about 144,000–188,000 more residents within 15 minutes of a station. A much larger group stays outside in every corridor (Figure 1). Existing buses change little: those with a Saturday timetable bring only 0.8–2.4% of all residents within the limit beyond walking, although routes without a timetable could not be counted.</p>
+<figure><img src="figures/P08_gap_classes_en.png" alt="Bar chart of residents by gap class in three corridors">
+<figcaption>Figure 1. Residents by whether they can reach a station within 15 minutes, on foot or by bus, Saturday 07:00–09:00. N1 is full build-out; N2–N4 each delay one line section. Model estimates. Source: artifact A021, run E02_20261229T170032.</figcaption></figure>
+<p>Two modelling choices change the answer. Straight-line distance wrongly counts 26–29% of the people inside its limit as reached, because streets are not straight. The age gap depends on assumed walking speed: at equal speed, people aged 65 and over are 3.8–4.2 percentage points <i>more</i> likely to be within 15 minutes, but 6.8–9.0 points <i>less</i> likely if they walk at 0.8 m/s. Both speeds are assumptions, not measurements.</p>
+
+<h2>2. Choose feeders by benefit, and expect diminishing returns</h2>
+<table>
+<tr><th>Residents newly within 15 minutes (full build-out)</th><th class="n">80 vehicle-hours</th><th class="n">200</th><th class="n">400</th></tr>
+<tr><td>B1, ranked by population</td><td class="n">10,477</td><td class="n">24,702</td><td class="n">70,148</td></tr>
+<tr><td>B2, ranked by gap</td><td class="n">7,819</td><td class="n">27,331</td><td class="n">69,992</td></tr>
+<tr><td>B3, step by step</td><td class="n">74,556</td><td class="n">117,382</td><td class="n">150,106</td></tr>
+<tr><td>B4, optimised</td><td class="n">77,443</td><td class="n">123,744</td><td class="n">163,068</td></tr>
+</table>
+<p>Across the main checks, B3 and B4 reach at least 2.0 times as many people as B1 and B2. The lowest ratio is 1.89 if everyone walks at 0.8 m/s and 1.51 if Yellow Line east is left out.</p>
+<p>B4 is not clearly better than the simpler B3: their order changes when low-confidence Yellow Line east is left out. Each vehicle-hour of B4 reaches about 968 people at the low budget but only 408 at the high one. Giving extra weight to older residents barely changes the total, and if they walk at 0.8 m/s, all benefit-based plans widen the age gap.</p>
+
+<h2>3. Insurance against a Yellow Line delay has a price</h2>
+<p>P2 moves vehicles towards stations that already operate. Among the holdout scenarios, it does much better where the Yellow Line is not open and worse elsewhere (Figure 2).</p>
+<figure><img src="figures/P08_holdout_en.png" alt="Dot plot of plans B4 and P2 in four holdout scenarios and three budgets">
+<figcaption>Figure 2. Residents newly within 15 minutes (thousands) in four holdout scenarios. The fifth, H04, varies population weights by ±10%; P2 is lower than B4 in all six of its cases. Model estimates. Source: artifact A022, run E04_20261229T225700.</figcaption></figure>
+<ul>
+<li><b>The price.</b> If every line opens on time, P2 reaches 11,919, 11,611 and 12,658 fewer people than B4 at the low, medium and high budgets.</li>
+<li><b>The only entirely new scenario goes against it.</b> In H01, P2 reaches 5,286–16,778 fewer people than B4. H02, H03 and H05 resemble the scenarios used to choose P2.</li>
+<li><b>It rests on uncertain ground.</b> The advantage comes mainly from Yellow Line east, where the travel-time model failed its validation. Without that area, neither plan is better.</li>
+<li><b>Another robust rule does as well.</b> A plan that simply maximises the worst result (P2-M) has a worst holdout result no lower than that of P2.</li>
+<li><b>Flexibility may do the same job.</b> If all vehicles could be reassigned once a delay is known, B4 would do no worse than P2 in eight of the nine comparisons without the Yellow Line. This is an optimistic upper bound.</li>
+</ul>
+<p>The hypothesis fixed in advance (H4) is supported when all holdouts are taken together, but because it depends on Yellow Line east it is <b>not a main conclusion</b>. A practical question comes first: can operators reassign feeder vehicles when a line is late? This study did not examine contracts or scheduling.</p>
+
+<h2>What the study cannot tell you</h2>
+<ul>
+<li><b>Saturday only.</b> No weekday bus timetable was available. In 253 zones (44,403 residents), the only nearby routes had no Saturday timetable; some of these residents may already have a bus.</li>
+<li><b>Benefits may be overstated.</b> About 61–71% of those who gain from B4 live within 500 m of a stop on such an uncounted route.</li>
+<li><b>Uneven confidence.</b> Travel times were checked against the national trip planner. Gangshan–Luzhu passed, Yellow Line east failed twice, and Xiaogang–Linyuan passed on only 8 trips.</li>
+<li><b>Not surveyed.</b> Road width, turning space, stops, depots and vehicle capacity were not checked. Future station positions are estimates (100–300 m).</li>
+<li><b>No probabilities.</b> Scenarios are assumptions, so the study cannot say which plan is better on average.</li>
+</ul>
+
+<h2>Relation to earlier work</h2>
+<p>Comparing accessibility across build-out scenarios is established [2, 3]. Robust bus planning has addressed uncertain demand or running times [4], and bus design under short-term metro disruption has been studied [5; abstract read only]. This study applies robust feeder allocation to uncertain <i>opening dates</i>, using public data and equal budgets. The literature search was targeted, not systematic, so no claim of being first is made.</p>
+
+<h2>Evidence and reuse</h2>
+<p>Model results and validation figures are filled in by a program from output files or registered claims (C001–C011) and listed in <span style="white-space:nowrap">docs/evidence/P08_number_trace.csv</span>. An interactive page (app/index.html, Chinese and English) shows all scenarios, plans, limits and sources.</p>
+<p class="small"><b>Data.</b> Transport Data eXchange (TDX), Ministry of Transportation and Communications (交通部運輸資料流通服務平臺); © OpenStreetMap contributors, ODbL 1.0; Kaohsiung City Government, Mass Rapid Transit Bureau and Urban Development Bureau (planned stations); Ministry of the Interior (population, statistical zones). Government data are used under the Open Government Data License, version 1.0, or the publisher’s open data terms.</p>
+<p class="small"><b>References.</b> [1] Kaohsiung MRT Bureau, report to the City Council, April 2025, p. 7. [2] Pereira 2019, <a href="https://doi.org/10.1016/j.jtrangeo.2018.12.005">doi:10.1016/j.jtrangeo.2018.12.005</a>. [3] Verbeken et al. 2025, preprint, <a href="https://arxiv.org/abs/2509.22223">arXiv:2509.22223</a>. [4] Liang et al. 2019, <a href="https://doi.org/10.1016/j.trb.2019.05.011">doi:10.1016/j.trb.2019.05.011</a>. [5] Su et al. 2025, <a href="https://doi.org/10.1016/j.trc.2025.105118">doi:10.1016/j.trc.2025.105118</a>.</p>
+</body>
+</html>

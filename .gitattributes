@@ -1,0 +1,6 @@
+# Hashes in registry/ and docs/evidence/ refer to exact bytes: never convert line endings.
+* text=auto eol=lf
+docs/evidence/INPUT* -text
+*.csv -text
+*.pdf binary
+*.png binary

@@ -1,0 +1,158 @@
+{
+  "protocol_version": "1.2.0",
+  "status": "FROZEN",
+  "timezone": "Asia/Taipei",
+  "pilot": "岡山－路竹－阿蓮",
+  "baseline_snapshot": null,
+  "target_year": 2034,
+  "threshold_min": 15,
+  "sensitivity_thresholds_min": [
+    10,
+    15,
+    20,
+    30
+  ],
+  "walking_speed_m_s": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "departure_windows": [
+    "07:00-09:00",
+    "13:00-15:00"
+  ],
+  "departure_step_min": 15,
+  "population_groups": [
+    "under65",
+    "65plus"
+  ],
+  "train_scenarios": [
+    "N1",
+    "N2",
+    "N3",
+    "N4"
+  ],
+  "holdout_scenarios": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05"
+  ],
+  "resource_unit": "vehicle-hours",
+  "budgets": {
+    "low": 80,
+    "mid": 200,
+    "high": 400
+  },
+  "future_rail_headways": null,
+  "solver": "HiGHS（scipy.optimize.milp）",
+  "solver_time_limit_seconds": 120,
+  "seed": "none",
+  "notes": "2026-12-29 DEC009 核准後凍結，取代 1.1.0（保留於 configs/protocol_v1.1.0.json）。N0–N4 缺口設定不變，不需重跑 P04。不得自動當作官方值。",
+  "study_area": {
+    "gangshan_luzhu": [
+      "岡山區",
+      "路竹區",
+      "阿蓮區",
+      "湖內區"
+    ],
+    "yellow_east": [
+      "鳥松區",
+      "仁武區",
+      "鳳山區"
+    ],
+    "xiaogang_linyuan": [
+      "小港區",
+      "林園區"
+    ]
+  },
+  "analysis_day": "Saturday",
+  "main_walking_speed_m_s": 1.0,
+  "main_statistic": "median over departures per window; p90 also reported",
+  "max_walk_m": 2500,
+  "max_transfer_walk_m": 500,
+  "transfer_slack_s": 60,
+  "bus_running_time": "official stop-to-stop times from the TDX trip planner where known (morning profile also used for the afternoon in the south); other steps use the route's own known straight-line speed, or the overall known speed when under 30% of its steps are known",
+  "bus_running_time_sensitivity": [
+    0.9,
+    1.0,
+    1.1
+  ],
+  "station_location_sensitivity_m": [
+    100,
+    250
+  ],
+  "od_validation": {
+    "tolerance": "max(5 min, 20% of reference) per pair, median ratio <= 1, reported per corridor",
+    "seeds": {
+      "formal": 20261229,
+      "southern_after_fix": 20261230
+    },
+    "walking_speed_m_s": 1.389
+  },
+  "holdout_notes": "H01 為唯一全新廊帶狀態，須分開報告；H03、H05 在廊帶獨立時可由訓練情境推算",
+  "decisions": [
+    "DEC003",
+    "DEC004",
+    "DEC005",
+    "DEC006",
+    "DEC007",
+    "DEC008",
+    "DEC009"
+  ],
+  "station_access_radius_m": 100,
+  "service_day_starts": "04:00",
+  "data_versions": {
+    "rail_current": "D001_v0.1.0",
+    "bus": "D002_v0.1.1",
+    "stations_rk": "D003_v0.2.0",
+    "stations_y_rl": "D003_v0.4.0",
+    "walk_north": "D004_v0.1.0",
+    "walk_south": "D004_v0.2.0",
+    "population": "D005_v0.2.0",
+    "zones": "D006_v0.3.0",
+    "running_times": [
+      "D011_v0.1.0",
+      "D011_v0.2.0"
+    ]
+  },
+  "reporting_limits": {
+    "decision": "DEC008（2026-12-29 核准）",
+    "rules": [
+      "不發布單一統計區的旅行分鐘數，只報達標與否及分廊帶人數",
+      "黃線東側的公車結果標低可信度，小港林園標驗證樣本不足，兩者都附 M1 對照",
+      "主要結論須在行車時間 ±10%、站址 ±100/250 公尺下成立",
+      "黃線東側的結論若只在 M2 成立、在 M1 不成立，不作為主要結論",
+      "P05 須檢查共用預算配置是否因黃線東側偏快而改變",
+      "結論只適用週六"
+    ]
+  },
+  "interventions": {
+    "decision": "DEC009（2026-12-29 核准）",
+    "candidate_rules": "configs/P05_candidate_rules_v1.0.0.json",
+    "candidates": "D012_v0.1.0",
+    "headways_min": [
+      5,
+      7.5,
+      10,
+      15,
+      20
+    ],
+    "main_robust_objective": "P2：訓練情境 N1–N4 的最大後悔值最小",
+    "comparison_objective": "P2-M：新增覆蓋 maximin",
+    "am_pm": "兩時段新增人數的平均，另分開列出",
+    "cost": "車輛數 × 4 小時，車輛數無條件進位；不換算台幣",
+    "closed_station": "接駁或加密、延伸所接的車站在該情境未通車時，該方案不產生效益，成本照計",
+    "evaluation": "逐案重新路由並合併 5 種首班時間；選出的組合整體重新路由；方法排序改變則不主張優劣",
+    "budget_rule": "全部 I3 候選線 10 分鐘班距成本的 10%、25%、50%",
+    "mandatory_checks": [
+      "黃線東側行車時間 ×1.25（重新最佳化）",
+      "住在被排除路線站牌 500 公尺內的受益人數"
+    ],
+    "p06_sensitivity": [
+      "未通車車站改接其他車站",
+      "退回未通車車站的預算"
+    ]
+  }
+}

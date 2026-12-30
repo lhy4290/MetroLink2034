@@ -1,0 +1,118 @@
+{
+ "config_id": "CFG_E03_v1.0.0",
+ "experiment_id": "E03",
+ "protocol_version": "1.2.0",
+ "scenarios": [
+  "N1"
+ ],
+ "holdouts_used": [],
+ "seed": "none",
+ "rules": "P05_candidate_rules_v1.0.0.json",
+ "candidates": "data/processed/P05_candidates.json",
+ "budgets_vehicle_hours": {
+  "low": 80,
+  "mid": 200,
+  "high": 400
+ },
+ "elderly_weights": [
+  2,
+  4,
+  8
+ ],
+ "main": {
+  "walk_m_s": 1.0,
+  "threshold_min": 15,
+  "running_time": 1.0,
+  "statistic": "8 個出發時刻的中位數，上下午分開報"
+ },
+ "settings": {
+  "base": {},
+  "walk_0.8": {
+   "walk_m_s": 0.8
+  },
+  "run_0.9": {
+   "running_time": 0.9
+  },
+  "run_1.1": {
+   "running_time": 1.1
+  },
+  "shift_100_E": {
+   "shift_m": [
+    100,
+    0
+   ]
+  },
+  "shift_100_N": {
+   "shift_m": [
+    0,
+    100
+   ]
+  },
+  "shift_100_W": {
+   "shift_m": [
+    -100,
+    0
+   ]
+  },
+  "shift_100_S": {
+   "shift_m": [
+    0,
+    -100
+   ]
+  },
+  "shift_250_E": {
+   "shift_m": [
+    250,
+    0
+   ]
+  },
+  "shift_250_N": {
+   "shift_m": [
+    0,
+    250
+   ]
+  },
+  "shift_250_W": {
+   "shift_m": [
+    -250,
+    0
+   ]
+  },
+  "shift_250_S": {
+   "shift_m": [
+    0,
+    -250
+   ]
+  },
+  "yellow_1.25": {
+   "yellow": 1.25
+  },
+  "feeders_only": {
+   "feeders_only": true
+  }
+ },
+ "expected_baseline": [
+  330712,
+  331682
+ ],
+ "workers": 10,
+ "input_versions": [
+  "D001_v0.1.0",
+  "D002_v0.1.1",
+  "D003_v0.2.0",
+  "D003_v0.4.0",
+  "D004_v0.1.0",
+  "D004_v0.2.0",
+  "D006_v0.1.0",
+  "D006_v0.3.0",
+  "D011_v0.1.0",
+  "D011_v0.2.0",
+  "D012_v0.1.0"
+ ],
+ "settings_note": "方案在 base 選出，再以其餘設定整體重新路由；yellow_1.25 另重新最佳化。敏感度中的車輛數固定為原值（yellow_1.25 的重新最佳化除外）。站址平移時接駁仍停在車站旁，行車時間不變",
+ "equity": "65 歲以上結果另以步速 0.8 m/s 評估；未滿 65 歲維持 1.0 m/s",
+ "feeders_only": "不計任何既有公車；基準為純步行（M1）",
+ "reported_limits": "黃線東側接駁效益不作主要結論，總數另列不含黃線東側（DEC008）",
+ "ranking_rule": "方法排序以整體重新路由為準；與單案聯集近似值的排序不同，或在 run_0.9／run_1.1／站址平移下改變，就不主張優劣",
+ "prior_knowledge": "P05 小型測試看過 31 條試驗線在 N1、N2 的結果；正式候選的效益在凍結前只抽看 4 個選項的執行時間測試輸出（I3_000_10、I3_040_5、I1_section_096_5、I2_117_30），未據此修改規則"
+}

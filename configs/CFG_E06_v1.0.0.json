@@ -1,0 +1,225 @@
+{
+ "config_id": "CFG_E06_v1.0.0",
+ "experiment_id": "E06",
+ "protocol_version": "1.2.0",
+ "seed": "none",
+ "rules": "P05_candidate_rules_v1.0.0.json",
+ "candidates": "data/processed/P05_candidates.json",
+ "budgets_vehicle_hours": {
+  "low": 80,
+  "mid": 200,
+  "high": 400
+ },
+ "main": {
+  "walk_m_s": 1.0,
+  "threshold_min": 15,
+  "running_time": 1.0,
+  "statistic": "8 個出發時刻的中位數，上下午分開報"
+ },
+ "stage": "A：只用訓練情境選方案",
+ "scenarios_run": [
+  "N1",
+  "N2",
+  "N3",
+  "N4"
+ ],
+ "holdouts_used": [],
+ "definitions": {
+  "gain": "情境內新增達標人數（相對於同情境無介入），上下午平均，整體重新路由；車站未通車的方案不行駛、成本照計（DEC009 第 4 項）",
+  "regret": "同情境、同預算、同候選集：max(情境最佳方案, 本次比較的其他方案) 的新增人數 − 本方案新增人數，皆為整體重新路由。最佳方案是單案效益聯集下的最佳解，重新路由後可能被其他方案超過，因此取較大者，後悔值不會是負數。另列聯集近似下的後悔值",
+  "P2": "訓練情境 N1–N4 最大後悔值最小；同分先取四情境新增合計最大，再取成本最低。同分規則為本設定新增：非限制情境不受主要目標約束",
+  "P2-M": "訓練情境最小新增人數最大，同分規則相同；對照",
+  "P2_cheapest_tie": "同 P2，同分直接取成本最低；只看同分規則的影響",
+  "B3": "依 N1 的貪婪法；與 B4 不分優劣，一併評估",
+  "nominal_cost": "N1 中 B4 與 P2 新增人數之差"
+ },
+ "evaluation": {
+  "thresholds": "15 分鐘",
+  "settings_reference": "行車時間、站址、步速等設定下，後悔值以 base 選出的情境最佳方案在該設定重新路由為參考，屬近似",
+  "without_yellow": "候選排除黃線東側、只計該區以外居民，同樣預算重選（事先指定）",
+  "yellow_1.25": "黃線東側既有公車、接駁與車輛成本都調慢 25% 後重選（DEC008，事先指定）"
+ },
+ "variants": {
+  "without_yellow": {
+   "parts": [
+    [
+     "base",
+     "all"
+    ]
+   ],
+   "without": "yellow_east",
+   "evaluate": [
+    "base",
+    "run_0.9",
+    "run_1.1",
+    "shift_100_E",
+    "shift_100_N",
+    "shift_100_W",
+    "shift_100_S",
+    "shift_250_E",
+    "shift_250_N",
+    "shift_250_W",
+    "shift_250_S",
+    "walk_0.8"
+   ]
+  },
+  "yellow_1.25": {
+   "parts": [
+    [
+     "yellow_1.25",
+     "all"
+    ]
+   ],
+   "cost": "yellow_1.25"
+  },
+  "walk_0.8": {
+   "parts": [
+    [
+     "walk_0.8",
+     "all"
+    ]
+   ]
+  },
+  "age_speed": {
+   "parts": [
+    [
+     "base",
+     "under65"
+    ],
+    [
+     "walk_0.8",
+     "65plus"
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "base": {},
+  "run_0.9": {
+   "running_time": 0.9
+  },
+  "run_1.1": {
+   "running_time": 1.1
+  },
+  "shift_100_E": {
+   "shift_m": [
+    100,
+    0
+   ]
+  },
+  "shift_100_N": {
+   "shift_m": [
+    0,
+    100
+   ]
+  },
+  "shift_100_W": {
+   "shift_m": [
+    -100,
+    0
+   ]
+  },
+  "shift_100_S": {
+   "shift_m": [
+    0,
+    -100
+   ]
+  },
+  "shift_250_E": {
+   "shift_m": [
+    250,
+    0
+   ]
+  },
+  "shift_250_N": {
+   "shift_m": [
+    0,
+    250
+   ]
+  },
+  "shift_250_W": {
+   "shift_m": [
+    -250,
+    0
+   ]
+  },
+  "shift_250_S": {
+   "shift_m": [
+    0,
+    -250
+   ]
+  },
+  "walk_0.8": {
+   "walk_m_s": 0.8
+  },
+  "yellow_1.25": {
+   "yellow": 1.25
+  },
+  "threshold_10": {
+   "threshold_min": 10
+  },
+  "threshold_20": {
+   "threshold_min": 20
+  },
+  "threshold_30": {
+   "threshold_min": 30
+  }
+ },
+ "thresholds": [
+  "threshold_10",
+  "threshold_20",
+  "threshold_30"
+ ],
+ "thresholds_note": "以 15 分鐘選出的方案在 10、20、30 分鐘下評估，不另外重選",
+ "age_speed": "65 歲以上走 0.8、其餘走 1.0 公尺/秒時重選；0.8 為假設",
+ "effects_from": {
+  "yellow_1.25|N1": {
+   "path": "runs/E03_20261229T174900/outputs/option_effects.npz",
+   "sha256": "6dc6c3ac4836590d5ec410e4e02b99ff37cdd71cee5f855ae1d62de5cf5973e7",
+   "gained": "gained_yellow_1.25",
+   "baseline": "baseline_yellow_1.25"
+  },
+  "base|N1": {
+   "path": "runs/E04_20261229T211419/outputs/option_effects.npz",
+   "sha256": "8ab9d7116dda9ab118df8da390a017484e4046784d010607ccf6c1cf15c9962a",
+   "gained": "gained|base|N1",
+   "baseline": "baseline|base|N1"
+  },
+  "base|N2": {
+   "path": "runs/E04_20261229T211419/outputs/option_effects.npz",
+   "sha256": "8ab9d7116dda9ab118df8da390a017484e4046784d010607ccf6c1cf15c9962a",
+   "gained": "gained|base|N2",
+   "baseline": "baseline|base|N2"
+  },
+  "base|N3": {
+   "path": "runs/E04_20261229T211419/outputs/option_effects.npz",
+   "sha256": "8ab9d7116dda9ab118df8da390a017484e4046784d010607ccf6c1cf15c9962a",
+   "gained": "gained|base|N3",
+   "baseline": "baseline|base|N3"
+  },
+  "base|N4": {
+   "path": "runs/E04_20261229T211419/outputs/option_effects.npz",
+   "sha256": "8ab9d7116dda9ab118df8da390a017484e4046784d010607ccf6c1cf15c9962a",
+   "gained": "gained|base|N4",
+   "baseline": "baseline|base|N4"
+  }
+ },
+ "reference_plans": {
+  "path": "docs/evidence/P06_E04_plans.json",
+  "sha256": "0b54d901543e8414478cb608854ef69bc0d50db65209dfac3b99365f9b21c49f"
+ },
+ "workers": 12,
+ "input_versions": [
+  "D001_v0.1.0",
+  "D002_v0.1.1",
+  "D003_v0.2.0",
+  "D003_v0.4.0",
+  "D004_v0.1.0",
+  "D004_v0.2.0",
+  "D006_v0.1.0",
+  "D006_v0.3.0",
+  "D011_v0.1.0",
+  "D011_v0.2.0",
+  "D012_v0.1.0"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "探索用小型測試；不是正式實驗，不登錄為 run，不提出研究主張",
+  "scenarios": ["N1", "N2", "N3", "N4"],
+  "not_used": "H01–H05；N0 的岡山路竹結果（狀態與 H01 相同）",
+  "threshold_s": 900,
+  "walk_m_s": 1.0,
+  "headways_min": [5, 7.5, 10, 12, 15, 20, 30],
+  "waiting": "新接駁候車中位數以半個班距近似；重新路由時每個班距取 5 個均勻首班偏移，與 8 個出發時刻合併後取中位數",
+  "phases": 5,
+  "i1_ceiling_headways_min": [10, 15, 20],
+  "i1_ceiling_phases": 3,
+  "trial_lines": {
+    "anchors_per_corridor": 8,
+    "anchor_rule": "缺口人口（N1–N4 上午平均）在步行 400 公尺內最多的現有站牌，選後扣除該人口再選下一個；行車距離到 N1 最近車站 800–4000 公尺",
+    "anchor_walk_m": 400,
+    "min_drive_m": 800,
+    "max_drive_m": 4000,
+    "terminal_rule": "N1 中最近的車站；若該站在某情境未通車，另加一條接到該情境最近車站的線（同樣不超過 4000 公尺）",
+    "stops": "路徑 40 公尺內的現有站牌，間距至少 250 公尺",
+    "stop_near_path_m": 40,
+    "min_spacing_m": 250,
+    "options_headway_min": [7.5, 10, 15]
+  },
+  "cost": "車輛數＝(來回行車＋停等)/班距，無條件進位；停等為來回行車的 10% 且至少 5 分鐘；車輛小時＝車輛數×4（兩個 2 小時時段）",
+  "closed_station_rule": "接駁的終點站在該情境未通車時，效益為 0，成本照計",
+  "am_pm_rule": "上下午新增覆蓋人數的平均",
+  "budgets_share_of_all_lines_at_10_min": [0.1, 0.25, 0.5],
+  "yellow_running_time_check": 1.25,
+  "objectives": ["B4_N1", "maximin_new", "maximin_total", "minimax_regret", "maximin_relative"],
+  "tie_rule": "主要目標最佳化後，再最大化四情境平均新增覆蓋",
+  "objective_criteria_fixed_before_results": [
+    "最差情境不應只由各情境的既有基準高低決定",
+    "結果不受「新增覆蓋」或「總覆蓋」的算法選擇影響",
+    "各訓練情境都可能影響選擇，而不是固定由同一情境決定",
+    "不以 P2 是否勝過 B4 作為選擇理由；若 P2 等於 B4，照實報告"
+  ]
+}

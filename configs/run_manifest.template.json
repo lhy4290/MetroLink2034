@@ -1,0 +1,25 @@
+{
+  "run_id": null,
+  "experiment_id": null,
+  "config_id": null,
+  "config_sha256": null,
+  "git_commit": null,
+  "environment_sha256": null,
+  "scenario_ids": [],
+  "input_versions": [],
+  "input_manifest_path": null,
+  "seed": null,
+  "started_at": null,
+  "ended_at": null,
+  "exit_code": null,
+  "status": "PROPOSED",
+  "solver": {
+    "name": null,
+    "version": null,
+    "status": null,
+    "gap": null
+  },
+  "metrics_path": null,
+  "outputs": [],
+  "validation_status": "PENDING"
+}

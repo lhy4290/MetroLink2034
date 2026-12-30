@@ -1,0 +1,28 @@
+[
+ {
+  "page": "index.html",
+  "has_map": true,
+  "states_opened": 3674,
+  "numbers_compared": 10194,
+  "numbers_wrong": [],
+  "same_key_shown_differently": [],
+  "controls_broken": [],
+  "bad_or_missing_text": [],
+  "empty_states_wrong": [],
+  "map_states_compared": 72,
+  "map_states_wrong": [],
+  "passed": true
+ },
+ {
+  "page": "index_without_map.html",
+  "has_map": false,
+  "states_opened": 3674,
+  "numbers_compared": 10194,
+  "numbers_wrong": [],
+  "same_key_shown_differently": [],
+  "controls_broken": [],
+  "bad_or_missing_text": [],
+  "empty_states_wrong": [],
+  "passed": true
+ }
+]

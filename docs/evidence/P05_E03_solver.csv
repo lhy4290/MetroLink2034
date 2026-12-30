@@ -1,0 +1,16 @@
+budget,method,setting,status,gap,objective,seconds
+low,B4,base,optimal,0.0,76591.0,0.1
+low,P1_x2,base,optimal,0.0,90633.0,0.1
+low,P1_x4,base,optimal,0.0,118717.0,0.1
+low,P1_x8,base,optimal,0.0,175315.0,0.1
+low,B4_yellow_1.25,yellow_1.25,optimal,0.0,67406.5,0.1
+mid,B4,base,optimal,0.0,123604.5,0.1
+mid,P1_x2,base,optimal,0.0,146565.0,0.1
+mid,P1_x4,base,optimal,0.0,192735.0,0.1
+mid,P1_x8,base,optimal,0.0,285549.0,0.1
+mid,B4_yellow_1.25,yellow_1.25,optimal,0.0,115723.0,0.1
+high,B4,base,optimal,0.0,161604.5,0.1
+high,P1_x2,base,optimal,0.0,191492.0,0.1
+high,P1_x4,base,optimal,0.0,251267.0,0.1
+high,P1_x8,base,optimal,0.0,370817.0,0.1
+high,B4_yellow_1.25,yellow_1.25,optimal,0.0,149712.0,0.1

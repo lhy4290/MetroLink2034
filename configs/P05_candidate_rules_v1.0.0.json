@@ -1,0 +1,75 @@
+{
+ "rules_id": "P05_candidate_rules_v1.0.0",
+ "decision": "DEC009（Iris 2026-12-29 核准）",
+ "fixed_before": "候選方案的效益計算；本檔在產生候選前提交",
+ "gap_weight": "N1–N4 基準缺口人口（上下午平均）的四情境平均；不看 N0 的岡山路竹結果，也不看 H01–H05",
+ "headways_min": [5, 7.5, 10, 15, 20],
+ "stops": "TDX 全部實體站牌（含無週六班表路線的站牌；DEC004 排除的是班次，不是站牌位置）；距步行路網 250 公尺內",
+ "street": {
+  "classes": ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"],
+  "links": true,
+  "closed": "access 或 motor_vehicle 為 no／private；仍可由 bus 或 psv 標籤開放",
+  "direction": "遵守 oneway（含 -1）與圓環方向；只取強連通的最大部分",
+  "minor_classes": ["residential", "living_street"],
+  "minor_penalty": 2.0,
+  "max_minor_share": 0.5,
+  "not_checked": "路寬、迴轉、禁轉、限高、場站、站牌可否增停；逐案標為未現勘"
+ },
+ "speed": "有官方站間時間的站段：道路距離合計／時間合計（含停靠）；道路／直線距離比不在 1–1.6 之間的站段視為貼路錯誤而排除",
+ "street_ratio_kept": [0.98, 1.6],
+ "station_groups": {
+  "RK2-6": "岡山路竹延伸線 RK2–RK6", "RK7-8": "RK7–RK8（2B）", "Y": "黃線", "RL": "小港林園線", "operating": "現有車站"
+ },
+ "I3": {
+  "anchor": "步行 400 公尺內未達標人口最多的站牌；依 N1 行車距離最近的車站分到車站群組；選後扣除該人口再選下一個",
+  "anchor_walk_m": 400,
+  "drive_m": [800, 4000],
+  "first_round": "每個未來車站若有步行 400 公尺內缺口人口至少 500 人的站牌，先給一條線",
+  "min_people_first_round": 500,
+  "lines_per_group": {"RK2-6": 12, "RK7-8": 6, "Y": 20, "RL": 12, "operating": 14},
+  "backup_terminal": "錨點最近車站在 N2–N4 某情境未通車時，另加一條接到該情境最近車站的線（同樣 800–4000 公尺）；兩條可同時購買",
+  "stops": "去程路徑 40 公尺內的站牌，間距至少 250 公尺；未檢查站牌在道路哪一側",
+  "stop_near_path_m": 40,
+  "min_spacing_m": 250
+ },
+ "I1": {
+  "meaning": "在現有班表上加開獨立班次；原有班次不動",
+  "station_stop_m": 250,
+  "section": "路線在車站 250 公尺內的站牌起往上游，累計行車道路時間對應約 4000 公尺以內的站牌；只算往車站方向的效益，回程以同樣時間計入成本",
+  "section_drive_m": 4000,
+  "full": "整條路線方向加開；若有反方向則一併加開並計入成本，否則回程以同樣時間計",
+  "sections_per_group": 4,
+  "full_per_group": 1,
+  "ranking": "所經站牌步行 400 公尺內的未達標人口；選後扣除"
+ },
+ "I2": {
+  "meaning": "既有路線由末站延長到最近車站；沿用原班表，另付車輛以維持原班距，因此原服務不受損",
+  "min_trips_per_window": 2,
+  "end_beyond_station_walk_m": 500,
+  "drive_m": [500, 4000],
+  "per_group": 3,
+  "ranking": "延伸段與原路線最後 4000 公尺內站牌步行 400 公尺內的未達標人口"
+ },
+ "exclusion": "同一條新接駁線最多選一種班距；同一既有路線（SubRouteUID）的加密與延伸方案合計最多一個",
+ "closed_station": "接駁或加密、延伸所接的車站在該情境未通車時，該方案不產生效益，成本照計",
+ "cost": {
+  "vehicles": "ceil((來回行車 + max(300 秒, 10%)) / 班距)；延伸為 ceil((延伸段來回 + 0) / 原班距)，至少 1 輛",
+  "layover_min_s": 300, "layover_share": 0.1,
+  "vehicle_hours": "車輛數 × 4（07–09、13–15）；不含空車調度，不代表全日營運"
+ },
+ "terminal_walk_m": 50,
+ "terminal_walk_note": "接駁下車點到車站入口的假設步行距離，不是實測",
+ "phases": 5,
+ "first_bus_offset": "(k/5 + 0.618 × 線序) 取小數 × 班距",
+ "budget_shares": {"low": 0.1, "mid": 0.25, "high": 0.5},
+ "budget_base": "全部 I3 候選線以 10 分鐘班距營運的車輛小時，捨去到 4 的倍數",
+ "methods": {
+  "B0": "無介入",
+  "B1": "班距固定 10 分鐘（延伸沿用原班距），依停靠站牌步行 400 公尺內總人口由高到低選，買不起或互斥就跳過",
+  "B2": "同 B1，但依 N1 未達標人口（上下午平均）排序",
+  "B3": "每車輛小時的邊際新增達標（單案重新路由結果）最高者優先，直到沒有可買且有增益的方案",
+  "B4": "MILP，N1 新增達標最大；同分取成本低者",
+  "P1": "同 B4，但 65 歲以上權重乘 2、4、8；全部列出，不挑最有利者"
+ },
+ "solver": {"name": "HiGHS（scipy.optimize.milp）", "time_limit_s": 120, "mip_rel_gap": 0}
+}

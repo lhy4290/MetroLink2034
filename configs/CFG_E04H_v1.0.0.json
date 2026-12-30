@@ -1,0 +1,218 @@
+{
+ "config_id": "CFG_E04H_v1.0.0",
+ "experiment_id": "E04",
+ "protocol_version": "1.2.0",
+ "seed": "none",
+ "rules": "P05_candidate_rules_v1.0.0.json",
+ "candidates": "data/processed/P05_candidates.json",
+ "budgets_vehicle_hours": {
+  "low": 80,
+  "mid": 200,
+  "high": 400
+ },
+ "main": {
+  "walk_m_s": 1.0,
+  "threshold_min": 15,
+  "running_time": 1.0,
+  "statistic": "8 個出發時刻的中位數，上下午分開報"
+ },
+ "stage": "B：讀取已提交的方案，評估留出情境；留出情境的最佳方案只作後悔值基準，不回頭影響方案",
+ "scenarios_run": [
+  "H01",
+  "H02",
+  "H03",
+  "H05",
+  "H04_gangshan_luzhu_0.9",
+  "H04_gangshan_luzhu_1.1",
+  "H04_yellow_east_0.9",
+  "H04_yellow_east_1.1",
+  "H04_xiaogang_linyuan_0.9",
+  "H04_xiaogang_linyuan_1.1"
+ ],
+ "holdouts_used": [
+  "H01",
+  "H02",
+  "H03",
+  "H04",
+  "H05"
+ ],
+ "definitions": {
+  "gain": "情境內新增達標人數（相對於同情境無介入），上下午平均，整體重新路由；車站未通車的方案不行駛、成本照計（DEC009 第 4 項）",
+  "regret": "同情境、同預算、同候選集：max(情境最佳方案, 本次比較的其他方案) 的新增人數 − 本方案新增人數，皆為整體重新路由。最佳方案是單案效益聯集下的最佳解，重新路由後可能被其他方案超過，因此取較大者，後悔值不會是負數。另列聯集近似下的後悔值",
+  "P2": "訓練情境 N1–N4 最大後悔值最小；同分先取四情境新增合計最大，再取成本最低。同分規則為本設定新增：非限制情境不受主要目標約束",
+  "P2-M": "訓練情境最小新增人數最大，同分規則相同；對照",
+  "P2_cheapest_tie": "同 P2，同分直接取成本最低；只看同分規則的影響",
+  "B3": "依 N1 的貪婪法；與 B4 不分優劣，一併評估",
+  "nominal_cost": "N1 中 B4 與 P2 新增人數之差"
+ },
+ "evaluation": {
+  "thresholds": "15 分鐘",
+  "settings_reference": "行車時間、站址、步速等設定下，後悔值以 base 選出的情境最佳方案在該設定重新路由為參考，屬近似",
+  "without_yellow": "候選排除黃線東側、只計該區以外居民，同樣預算重選（事先指定）",
+  "yellow_1.25": "黃線東側既有公車、接駁與車輛成本都調慢 25% 後重選（DEC008，事先指定）"
+ },
+ "h4_rule": {
+  "fixed_before": "計算任何 N2–N4 或留出情境的介入效果之前",
+  "comparison": "P2 對 B4，留出情境 H01、H02、H03、H05 與 H04 六組權重",
+  "metrics": "worst_gain：各留出情境最小新增人數，大者佳；max_regret：各留出情境最大後悔值，小者佳",
+  "supported": "某預算、某指標下，P2 在 base 的重新路由值與聯集近似值都較佳，且 11 種設定方向一致",
+  "main_conclusion": "另須在排除黃線東側重選、黃線東側 ×1.25 重選下方向一致（DEC008）",
+  "H4": "同一指標三級預算都成立才稱支持；只有部分成立稱混合；全無稱不支持。逐預算列出，不挑選",
+  "training": "P2 在訓練情境後悔值較低是目標函數造成，不作為 H4 證據",
+  "novelty": "H01 是唯一全新廊帶狀態，分開報告；H02、H04 軌道與 N1 相同；H03、H05 在廊帶獨立時可由訓練情境推算"
+ },
+ "H02": "既有公車全天班表每方向首班不變、其後間隔 ×1.25、晚於原末班者刪除；延伸既有路線的方案沿用拉長後的班表；新接駁與加密班次不變",
+ "H04": "軌道同 N1，逐一把單一廊帶人口乘 0.9 或 1.1",
+ "variants": {
+  "base": {
+   "parts": [
+    [
+     "base",
+     "all"
+    ]
+   ],
+   "evaluate": [
+    "base",
+    "run_0.9",
+    "run_1.1",
+    "shift_100_E",
+    "shift_100_N",
+    "shift_100_W",
+    "shift_100_S",
+    "shift_250_E",
+    "shift_250_N",
+    "shift_250_W",
+    "shift_250_S",
+    "walk_0.8"
+   ]
+  },
+  "without_yellow": {
+   "parts": [
+    [
+     "base",
+     "all"
+    ]
+   ],
+   "without": "yellow_east",
+   "evaluate": [
+    "base",
+    "run_0.9",
+    "run_1.1",
+    "shift_100_E",
+    "shift_100_N",
+    "shift_100_W",
+    "shift_100_S",
+    "shift_250_E",
+    "shift_250_N",
+    "shift_250_W",
+    "shift_250_S",
+    "walk_0.8"
+   ]
+  },
+  "yellow_1.25": {
+   "parts": [
+    [
+     "yellow_1.25",
+     "all"
+    ]
+   ],
+   "cost": "yellow_1.25"
+  }
+ },
+ "settings": {
+  "base": {},
+  "run_0.9": {
+   "running_time": 0.9
+  },
+  "run_1.1": {
+   "running_time": 1.1
+  },
+  "shift_100_E": {
+   "shift_m": [
+    100,
+    0
+   ]
+  },
+  "shift_100_N": {
+   "shift_m": [
+    0,
+    100
+   ]
+  },
+  "shift_100_W": {
+   "shift_m": [
+    -100,
+    0
+   ]
+  },
+  "shift_100_S": {
+   "shift_m": [
+    0,
+    -100
+   ]
+  },
+  "shift_250_E": {
+   "shift_m": [
+    250,
+    0
+   ]
+  },
+  "shift_250_N": {
+   "shift_m": [
+    0,
+    250
+   ]
+  },
+  "shift_250_W": {
+   "shift_m": [
+    -250,
+    0
+   ]
+  },
+  "shift_250_S": {
+   "shift_m": [
+    0,
+    -250
+   ]
+  },
+  "walk_0.8": {
+   "walk_m_s": 0.8
+  },
+  "yellow_1.25": {
+   "yellow": 1.25
+  }
+ },
+ "responses": true,
+ "effects_from": {
+  "base|N1": {
+   "path": "runs/E03_20261229T174900/outputs/option_effects.npz",
+   "sha256": "6dc6c3ac4836590d5ec410e4e02b99ff37cdd71cee5f855ae1d62de5cf5973e7",
+   "gained": "gained_base",
+   "baseline": "baseline_base"
+  },
+  "yellow_1.25|N1": {
+   "path": "runs/E03_20261229T174900/outputs/option_effects.npz",
+   "sha256": "6dc6c3ac4836590d5ec410e4e02b99ff37cdd71cee5f855ae1d62de5cf5973e7",
+   "gained": "gained_yellow_1.25",
+   "baseline": "baseline_yellow_1.25"
+  }
+ },
+ "plans": {
+  "path": "docs/evidence/P06_frozen_plans.json",
+  "sha256": "33f5d0f8722323bf92346b0af50fe020642850edcb2fe034ffb0c2136e822928"
+ },
+ "workers": 12,
+ "input_versions": [
+  "D001_v0.1.0",
+  "D002_v0.1.1",
+  "D003_v0.2.0",
+  "D003_v0.4.0",
+  "D004_v0.1.0",
+  "D004_v0.2.0",
+  "D006_v0.1.0",
+  "D006_v0.3.0",
+  "D011_v0.1.0",
+  "D011_v0.2.0",
+  "D012_v0.1.0"
+ ]
+}

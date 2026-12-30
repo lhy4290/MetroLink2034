@@ -1,0 +1,8 @@
+﻿experiment_id,rq,scenarios,methods,metrics,holdout,config_id,status,notes
+E00,validation,N0,現況OD、路網驗證,MAE、中位誤差、不可達錯判,,CFG_E00_v1.0.0,PROPOSED,未執行，待凍結
+E01,RQ1,N0;N1,M0/M1/M2/M3,覆蓋率、分類交叉表、Jaccard,,CFG_E01_v1.0.0,COMPLETED,E01_20261229T165757 已驗證；G4 通過
+E02,RQ1;RQ2,N0;N1;N2;N3;N4,持續缺口及變化,缺口人口、跨情境比例,,CFG_E02_v1.0.0,COMPLETED,E02_20261229T170032 已驗證；G4 通過
+E03,RQ3,N1,B0–B4/P1,覆蓋、車輛小時、公平,,CFG_E03_v1.0.0,COMPLETED,E03_20261229T174900 已驗證；G5 通過
+E04,RQ4,N1;N2;N3;N4,B3/B4/P2/P2-M；留出驗證,最差效益、最大後悔值、名目代價,H01;H02;H03;H04;H05,CFG_E04_v1.0.0,COMPLETED,E04_20261229T211419（A 段）、E04_20261229T225700（留出）已驗證；G6 通過
+E05,RQ5,N0;N1,醫療選配,累積機會,,CFG_E05_v1.0.0,PROPOSED,未執行，待凍結
+E06,RQ1;RQ4,N1;N2;N3;N4,敏感度與消融,排序穩定性、覆蓋及公平,,CFG_E06_v1.0.0,COMPLETED,E06_20261229T214307 已驗證；G6 通過
